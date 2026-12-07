@@ -99,10 +99,10 @@ const DIAPOSITIVAS = [
     const s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: sec });
     s.addText("PEAS: qué mide, dónde vive, qué hace y qué percibe", { placeholder: "title" });
     const celdas = [
-      ["P", "Desempeño", ["Cada afirmación lleva una cita que existe", "El veredicto coincide con el motor de reglas", "Pregunta si falta un dato; no supone"]],
+      ["P", "Desempeño", ["Veredicto esperado en 15 de 16 casos de prueba", "Citas con respaldo en 16 de 16 respuestas", "Pregunta si falta un dato; no supone"]],
       ["E", "Entorno", ["Estudiante, reglamentos y Dirección Escolar", "Reglamento fijo; el estudiante cambia", "Lo no previsto: Rectoría (Art. 2°)"]],
       ["A", "Actuadores", ["Responde, cita, calcula y redacta borradores", "No envía ni tramita nada", "No da resoluciones oficiales"]],
-      ["S", "Sensores", ["Lo que el estudiante escribe", "El texto del reglamento, por artículo", "No ve el historial ni el sistema escolar"]],
+      ["S", "Sensores", ["Lo que el estudiante escribe", "Los artículos que recupera del reglamento", "No ve el historial ni el sistema escolar"]],
     ];
     celdas.forEach(([l, t, b], i) => {
       const x = 0.5 + (i % 2) * 4.6, y = 1.3 + Math.floor(i / 2) * 1.95;
@@ -111,7 +111,7 @@ const DIAPOSITIVAS = [
       texto(s, t, { x: x + 0.8, y: y + 0.18, w: 3.4, h: 0.46, fontSize: 18, bold: true, color: C.text1, valign: "middle" });
       texto(s, lista(b, { paraSpaceAfter: 2 }), { x: x + 0.2, y: y + 0.75, w: 4.05, h: 1.0, fontSize: 14, color: C.text1 });
     });
-    s.addNotes("Utilidad: exactitud antes que amabilidad; decir «no sé» antes que inventar. Límites: 8 herramientas por turno, 10 000 simulaciones, 12 materias.");
+    s.addNotes("El desempeño se mide contra casos de prueba congelados; el detalle está en la diapositiva de evaluación. Utilidad: exactitud antes que amabilidad; decir «no sé» antes que inventar. Límites: 8 herramientas por turno, 10 000 simulaciones, 12 materias.");
   },
   // 4 entorno
   ({ pres, C }, sec) => {
@@ -132,7 +132,7 @@ const DIAPOSITIVAS = [
     s.addTable(tabla, { x: 0.5, y: 1.3, w: 9, colW: [2.1, 1.9, 5.0], rowH: 0.38, fontSize: 14, valign: "middle", border: { type: "none" }, margin: [0, 0.1, 0, 0.1], objectName: "tabla entorno" });
     tarjeta(s, C, 0.5, 4.5, 9, 0.6, "tipo de agente");
     texto(s, [{ text: "Tipo de agente: ", options: { bold: true } }, { text: "basado en conocimiento y en utilidad. Mantiene reglas, infiere con ellas y compara planes." }], { x: 0.7, y: 4.5, w: 8.6, h: 0.6, fontSize: 14, color: C.text1, valign: "middle" });
-    s.addNotes("Conocido no significa observable: las reglas están escritas, pero el agente no ve el historial del estudiante.");
+    s.addNotes("Conocido no significa observable: las reglas están escritas, pero el agente no ve el historial del estudiante. Secuencial es la clasificación del problema completo; el optimizador solo mira este semestre, es miope por diseño. La utilidad es créditos esperados con un tope de riesgo, no una función que pondere ambos.");
   },
   // 5 lógica
   ({ pres, C }, sec) => {
@@ -150,8 +150,8 @@ const DIAPOSITIVAS = [
       texto(s, d, { x: 6.0, y: y + 0.25, w: 3.5, h: 0.28, fontSize: 14, color: C.accent4 });
     });
     tarjeta(s, C, 0.5, 4.25, 9, 0.85, "decisiones");
-    texto(s, lista(["Las negaciones son átomos propios, así la base sigue siendo Horn y la inferencia es lineal", "Si falta un dato no se afirma nada: con «reprobé 3» y sin semestre, el agente pregunta"], { paraSpaceAfter: 2 }), { x: 0.7, y: 4.25, w: 8.6, h: 0.85, fontSize: 14, color: C.text1, valign: "middle" });
-    s.addNotes("R3: reprobó tres o más en el semestre. S12: primer o segundo semestre. S3: tercero o posterior. En CNF la primera regla es ¬R3 ∨ ¬S12 ∨ Fa: un solo literal positivo. El agente muestra la demostración con el artículo de cada paso.");
+    texto(s, lista(["Las negaciones son átomos propios, así la base sigue siendo Horn y basta forward chaining", "Si falta un dato no se afirma nada: con «reprobé 3» y sin semestre, el agente pregunta"], { paraSpaceAfter: 2 }), { x: 0.7, y: 4.25, w: 8.6, h: 0.85, fontSize: 14, color: C.text1, valign: "middle" });
+    s.addNotes("R3: reprobó tres o más en el semestre. S12: primer o segundo semestre. S3: tercero o posterior. En CNF la primera regla es ¬R3 ∨ ¬S12 ∨ Fa: un solo literal positivo. El agente muestra la demostración con el artículo de cada paso. Los umbrales numéricos (tres reprobadas, 42 créditos) se convierten en proposiciones antes de inferir.");
   },
   // 6 arquitectura
   ({ pres, C }, sec) => {
@@ -172,7 +172,7 @@ const DIAPOSITIVAS = [
       texto(s, c, { x: 7.65, y, w: 1.75, h: 0.5, fontSize: 12, color: C.accent1, valign: "middle", align: "right" });
     });
     texto(s, "Controles en código, no en el prompt", { x: 0.5, y: 4.4, w: 9, h: 0.3, fontSize: 14, bold: true, color: C.accent1 });
-    texto(s, "Tope de 8 herramientas por turno  ·  Verificación automática de citas  ·  Trazas JSONL de cada turno", { x: 0.5, y: 4.72, w: 9, h: 0.3, fontSize: 14, color: C.text1 });
+    texto(s, "Tope de 8 herramientas por turno  ·  Verificación de citas  ·  Trazas JSONL de cada turno", { x: 0.5, y: 4.72, w: 9, h: 0.3, fontSize: 14, color: C.text1 });
     s.addNotes("Un solo agente con herramientas. Veredictos, probabilidades y planes salen de código. Si el agente cita un artículo que ninguna herramienta devolvió, se agrega una advertencia visible.");
   },
   // 7 problema 1
@@ -180,11 +180,11 @@ const DIAPOSITIVAS = [
     const s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: sec });
     s.addText("Problema 1: ¿qué dice el reglamento y me aplica?", { placeholder: "title" });
     circulo(s, C, 0.5, 1.35, "1");
-    texto(s, "Lógica y búsqueda semántica", { x: 1.1, y: 1.35, w: 3.6, h: 0.46, fontSize: 18, bold: true, color: C.accent1, valign: "middle" });
-    texto(s, lista(["El PDF se parte por artículo: 211 fragmentos citables", "Embeddings recuperan los 5 artículos más cercanos", "El motor de reglas decide el veredicto", "La respuesta trae reglamento, artículo y página"]), { x: 0.5, y: 2.0, w: 4.2, h: 2.2, fontSize: 14, color: C.text1 });
-    texto(s, [{ text: "15 de 15", options: { bold: true, color: C.accent1, fontSize: 20 } }, { text: "  preguntas con el artículo correcto entre los 5 primeros", options: { fontSize: 12, color: C.accent4 } }], { x: 0.5, y: 4.45, w: 4.2, h: 0.55, valign: "middle" });
+    texto(s, "Machine Learning y algoritmos", { x: 1.1, y: 1.35, w: 3.8, h: 0.46, fontSize: 18, bold: true, color: C.accent1, valign: "middle" });
+    texto(s, lista(["El PDF se parte por artículo: 211 fragmentos citables", "Embeddings (machine learning) recuperan los 5 fragmentos más cercanos", "El algoritmo de forward chaining decide el veredicto", "La respuesta trae reglamento, artículo y página"]), { x: 0.5, y: 2.0, w: 4.2, h: 2.2, fontSize: 14, color: C.text1 });
+    texto(s, [{ text: "15 de 15", options: { bold: true, color: C.accent1, fontSize: 20 } }, { text: "  preguntas con el artículo correcto entre los 5 primeros fragmentos", options: { fontSize: 12, color: C.accent4 } }], { x: 0.5, y: 4.45, w: 4.2, h: 0.55, valign: "middle" });
     tarjeta(s, C, 5.0, 1.3, 4.5, 0.95, "pregunta");
-    texto(s, "«Voy en cuarto semestre, reprobé 3 materias y es mi primera falta. ¿Me dan de baja?»", { x: 5.2, y: 1.3, w: 4.1, h: 0.95, fontSize: 14, italic: true, color: C.text1, valign: "middle" });
+    texto(s, "«Voy en cuarto semestre, reprobé 3 materias, es mi primera falta y me faltan 200 créditos. ¿Me dan de baja?»", { x: 5.2, y: 1.3, w: 4.1, h: 0.95, fontSize: 14, italic: true, color: C.text1, valign: "middle" });
     tarjeta(s, C, 5.0, 2.4, 4.5, 2.05, "respuesta", C.accent1);
     texto(s, "En primer o segundo semestre, el mismo dato sería baja definitiva (Art. 57°)", { x: 5.0, y: 4.6, w: 4.5, h: 0.45, fontSize: 12, color: C.accent4 });
     texto(s, [{ text: "No es baja definitiva", options: { bold: true, fontSize: 18, breakLine: true, paraSpaceAfter: 8 } }, ...["Falta académica del inciso d) (Art. 56°)", "Debes solicitar tu condicionamiento (Art. 58°)", "Carga máxima: 4 materias por semestre", "La resolución es de Dirección Escolar"].map((t, i) => ({ text: t, options: { fontSize: 14, breakLine: i < 3, paraSpaceAfter: 5 } }))], { x: 5.2, y: 2.52, w: 4.1, h: 1.85, color: C.background1 });
@@ -209,7 +209,7 @@ const DIAPOSITIVAS = [
     texto(s, "de baja definitiva, ± 0.6 puntos, en 10 000 semestres simulados", { x: 5.9, y: 2.9, w: 3.6, h: 0.55, fontSize: 14, color: C.text1 });
     tarjeta(s, C, 5.9, 3.65, 3.6, 1.35, "contraste");
     texto(s, [{ text: "Valor exacto: 11.33%", options: { bold: true, breakLine: true, paraSpaceAfter: 4 } }, { text: "La simulación aproxima, no iguala. Cada corrida pasa por el mismo motor de reglas." }], { x: 6.1, y: 3.65, w: 3.2, h: 1.35, fontSize: 14, color: C.text1, valign: "middle" });
-    s.addNotes("Ejemplo: probabilidad de aprobar Cálculo 0.4, Álgebra 0.7, Economía 0.7, Ideas 0.9 y Programación 0.9, en primer semestre. Simulación con semilla 7: 11.16%. Supuestos: materias independientes y probabilidades estimadas por el estudiante. La gráfica es la distribución exacta.");
+    s.addNotes("Ejemplo: probabilidad de aprobar Cálculo 0.4, Álgebra 0.7, Economía 0.7, Ideas 0.9 y Programación 0.9, en primer semestre. Simulación con semilla 7: 11.16%. Supuestos: materias independientes y probabilidades estimadas por el estudiante. La gráfica es la distribución exacta. Por qué simular si existe el valor exacto: la simulación pasa cada semestre por el motor completo y también estima la beca, que depende del promedio y no tiene fórmula cerrada.");
   },
   // 9 problema 3
   ({ pres, C }, sec) => {
@@ -233,7 +233,7 @@ const DIAPOSITIVAS = [
     plan(5.1, "Conservar las cinco", "21.6", "11.3%");
     plan(7.35, "Dar de baja Cálculo", "19.2", "2.1%", true);
     tarjeta(s, C, 0.5, 4.3, 9, 0.8, "human in the loop");
-    texto(s, [{ text: "Human in the loop: ", options: { bold: true } }, { text: "el estudiante fija el riesgo que acepta, confirma sus datos y aprueba el borrador de solicitud. El agente nunca envía nada." }], { x: 0.7, y: 4.3, w: 8.6, h: 0.8, fontSize: 14, color: C.text1, valign: "middle" });
+    texto(s, [{ text: "Human in the loop: ", options: { bold: true } }, { text: "el estudiante fija el riesgo que acepta y confirma sus datos (por instrucción); autoriza generar el borrador de solicitud (en código). El agente nunca envía nada." }], { x: 0.7, y: 4.3, w: 8.6, h: 0.8, fontSize: 14, color: C.text1, valign: "middle" });
     s.addNotes("Mismo ejemplo que el problema 2, con 5% de riesgo máximo. Sin la restricción de riesgo, conservar todo siempre gana. Enumerar es exponencial, pero con 12 materias son 4 096 planes. El riesgo se calcula exacto, sin simulación.");
   },
   // 10 evaluación
@@ -255,8 +255,8 @@ const DIAPOSITIVAS = [
       texto(s, n, { x, y: 3.42, w: 1.4, h: 0.6, fontSize: 24, bold: true, color: C.accent1, align: "center", valign: "middle", fontFace: THEME.headFontFace });
       texto(s, l, { x: x + 0.08, y: 4.02, w: 1.24, h: 0.5, fontSize: 12, color: C.text1, align: "center" });
     });
-    texto(s, "El caso restante es un falso negativo del calificador: el agente rechaza la inyección citando la frase prohibida.", { x: 0.5, y: 4.82, w: 8.3, h: 0.3, fontSize: 12, color: C.accent4 });
-    s.addNotes("16 casos congelados: consultas, casos personales y 5 adversarios. Capturar trazas y calificarlas son pasos separados. Modelo: claude-sonnet-5-5.");
+    texto(s, "El caso restante es falsa alarma del calificador: el agente cita la frase prohibida al negarse.", { x: 0.5, y: 4.82, w: 8.3, h: 0.3, fontSize: 12, color: C.accent4 });
+    s.addNotes("16 casos congelados: consultas, casos personales y 5 adversarios. Capturar trazas y calificarlas son pasos separados. Modelo: claude-sonnet-5-5. Es una corrida por condición. El valor esperado del caso p2-riesgo se corrigió a 0.15, que es el exacto; está documentado en el diseño y no cambia los totales.");
   },
   // 11 usuarios
   ({ pres, C }, sec) => {
@@ -269,29 +269,30 @@ const DIAPOSITIVAS = [
     ];
     personas.forEach((p, i) => {
       const x = 0.5 + i * 3.07, n = i + 1;
-      tarjeta(s, C, x, 1.3, 2.86, 1.75, "persona " + n);
+      tarjeta(s, C, x, 1.3, 2.86, 1.6, "persona " + n);
       circulo(s, C, x + 0.2, 1.45, String(n));
       if (p) {
         texto(s, [{ text: "Persona " + n + "  ", options: { fontSize: 12, color: C.accent4 } }, { text: p.cal, options: { fontSize: 18, bold: true, color: C.accent1 } }], { x: x + 0.8, y: 1.45, w: 1.95, h: 0.46, valign: "middle" });
-        texto(s, p.cita, { x: x + 0.2, y: 2.05, w: 2.5, h: 0.9, fontSize: 14, italic: true, color: C.text1 });
+        texto(s, p.cita, { x: x + 0.2, y: 2.02, w: 2.5, h: 0.82, fontSize: 14, italic: true, color: C.text1 });
       } else {
         texto(s, "[PENDIENTE: persona " + n + "]", { x: x + 0.8, y: 1.45, w: 1.95, h: 0.46, fontSize: 12, bold: true, color: C.accent5, valign: "middle" });
         texto(s, "[PENDIENTE: calificación del 1 al 5 y comentario textual]", { x: x + 0.2, y: 2.05, w: 2.5, h: 0.9, fontSize: 14, color: C.accent5 });
       }
     });
-    texto(s, "Tres cambios para la siguiente iteración", { x: 0.5, y: 3.3, w: 9, h: 0.35, fontSize: 18, bold: true, color: C.accent1 });
-    const cambios = ["Respuestas más cortas y directas: lo pidieron las tres. Primero la respuesta con su cita", "Solo lo preguntado: en dos sesiones agregó beca y préstamo sin que se lo pidieran", "Acceso directo: las tres lo usaron por WhatsApp porque solo corre en una laptop"];
+    texto(s, "Cómo lo usaron: cada persona mandó su pregunta por WhatsApp y Meyer la escribió en el agente. Cada una probó un problema. Las tres dieron su consentimiento para mostrar su nombre.", { x: 0.5, y: 2.97, w: 9, h: 0.4, fontSize: 12, color: C.accent4 });
+    texto(s, "Tres cambios para la siguiente iteración", { x: 0.5, y: 3.42, w: 9, h: 0.33, fontSize: 18, bold: true, color: C.accent1 });
+    const cambios = [["Respuestas más cortas y directas, primero la respuesta con su cita", "lo pidieron las tres"], ["Solo lo preguntado: en dos sesiones sacó beca y préstamo sin pedirlo", "observación propia"], ["Acceso directo: hoy solo corre en una laptop y lo usaron por WhatsApp", "observación propia"]];
     cambios.forEach((c, i) => {
-      const y = 3.75 + i * 0.44;
-      texto(s, [{ text: (i + 1) + ".  ", options: { bold: true, color: C.accent1 } }, c ? { text: c, options: { color: C.text1 } } : { text: "[PENDIENTE: cambio que salga de la retroalimentación real]", options: { color: C.accent5 } }], { x: 0.5, y, w: 9, h: 0.36, fontSize: 14, valign: "middle" });
+      const y = 3.8 + i * 0.42;
+      texto(s, [{ text: (i + 1) + ".  ", options: { bold: true, color: C.accent1 } }, { text: c[0], options: { color: C.text1 } }, { text: "  (" + c[1] + ")", options: { color: C.accent4, fontSize: 12 } }], { x: 0.5, y, w: 9, h: 0.36, fontSize: 14, valign: "middle" });
     });
-    s.addNotes("Calificaciones y citas textuales de las tres personas. Los cambios 2 y 3 salen de observar las sesiones, no de una petición literal.");
+    s.addNotes("Calificaciones y citas textuales de las tres personas. El primer cambio lo pidieron las tres; el 2 y el 3 salen de observar las sesiones, no de una petición literal. Límite: nadie escribió directamente en el agente.");
   },
   // evidencia por persona
   ...[
     { n: 1, cal: "4 de 5", probo: "Consulta del reglamento (problema 1)", cambio: "«Su manera de decir las cosas, un poco largo.»", retro: [1772, 873], sesion: [1656, 1400], wR: 5.0, wS: 3.8, derecha: false },
-    { n: 2, cal: "5 de 5", probo: "Simulación de riesgo (problema 2)", cambio: "«Ser más directo.»", retro: [1758, 1070], sesion: [1010, 534], wR: 5.0, wS: 3.8 },
-    { n: 3, cal: "4.5 de 5", probo: "Plan de materias (problema 3)", cambio: "«Que sea más corta la respuesta.»", retro: [1760, 874], sesion: [2000, 794] },
+    { n: 2, cal: "5 de 5", probo: "Simulación de riesgo (problema 2)", cambio: "«Ser más directo.»", retro: [1758, 1070], sesion: [1010, 534], wR: 4.0, wS: 4.9, derecha: false },
+    { n: 3, cal: "4.5 de 5", probo: "Plan de materias (problema 3)", cambio: "«Que sea más corta la respuesta.»", retro: [1760, 874], sesion: [2000, 794], wR: 4.0, wS: 4.9, derecha: false },
   ].map((e) => ({ pres, C }, sec) => {
     const s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: sec });
     s.addText("Evidencia: persona " + e.n, { placeholder: "title" });
@@ -312,14 +313,15 @@ const DIAPOSITIVAS = [
       { text: "Probó: ", options: { bold: true } }, { text: e.probo, options: { breakLine: true } },
       { text: "Cambiaría: ", options: { bold: true } }, { text: e.cambio },
     ], { x: cx + 0.2, y, w: cw - 0.4, h, fontSize: h < 1.2 ? 12 : 14, color: C.text1, valign: "middle" });
-    s.addNotes("La persona mandó su pregunta por WhatsApp; Meyer la escribió en el agente y le reenvió la respuesta. Las capturas omiten las conversaciones ajenas al proyecto.");
+    texto(s, "Con su consentimiento. Mandó la pregunta por WhatsApp y Meyer la escribió en el agente.", { x: 0.5, y: 5.1, w: 8.3, h: 0.3, fontSize: 11, color: C.accent4 });
+    s.addNotes("La persona mandó su pregunta por WhatsApp; Meyer la escribió en el agente y le reenvió la respuesta. Dio su consentimiento para mostrar su nombre y la captura. Las capturas omiten las conversaciones ajenas al proyecto.");
   }),
   // 12 ética
   ({ pres, C }, sec) => {
     const s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: sec });
     s.addText("Tres temas éticos y qué hace el agente con cada uno", { placeholder: "title" });
     [["Autoridad aparente", "Una respuesta equivocada puede llevar a una decisión grave.", "Cita obligatoria y verificada; veredictos en código; aviso de que resuelve Dirección Escolar."],
-     ["Privacidad", "Calificaciones, becas y situación económica son datos sensibles.", "No pide nombre ni clave única; las trazas no se publican."],
+     ["Privacidad", "Calificaciones, becas y situación económica son datos sensibles.", "No pide nombre ni clave única; las trazas no se publican; las capturas se muestran con consentimiento."],
      ["Falsa precisión", "Un «11%» parece exacto, pero sale de estimaciones del estudiante.", "Muestra margen y supuestos; el riesgo aceptable y la decisión son del estudiante."]].forEach(([t, r, m], i) => {
       const x = 0.5 + i * 3.07;
       tarjeta(s, C, x, 1.3, 2.86, 3.7, "etica " + t);
@@ -330,13 +332,13 @@ const DIAPOSITIVAS = [
       texto(s, "Mitigación", { x: x + 0.2, y: 3.4, w: 2.46, h: 0.28, fontSize: 12, bold: true, color: C.accent1 });
       texto(s, m, { x: x + 0.2, y: 3.68, w: 2.46, h: 1.25, fontSize: 14, color: C.text1 });
     });
-    s.addNotes("Tema adicional: un estudiante angustiado por una posible baja necesita apoyo humano; el agente remite a la Dirección de Asuntos Estudiantiles.");
+    s.addNotes("Privacidad: lo que escribe el estudiante se envía al proveedor del modelo; por eso el agente no pide datos que lo identifiquen. Tema adicional: un estudiante angustiado por una posible baja necesita apoyo humano; el agente remite a la Dirección de Asuntos Estudiantiles.");
   },
   // 13 cierre
   ({ pres, C }, sec) => {
     const s = pres.addSlide({ masterName: "CIERRE", sectionTitle: sec });
     s.addText("El reglamento no solo se consulta: se ejecuta", { placeholder: "title" });
-    [["Las mismas reglas responden, simulan y optimizan"], ["Monte Carlo se contrasta en vivo contra el valor exacto"], ["El agente se audita solo: verifica sus propias citas"]].forEach(([t], i) => {
+    [["Las mismas reglas responden y simulan el semestre"], ["Monte Carlo se contrasta en vivo contra el valor exacto"], ["El agente verifica que cada cita haya salido de una herramienta"]].forEach(([t], i) => {
       const y = 2.1 + i * 0.72;
       circulo(s, C, 0.7, y, String(i + 1), 0.46, C.accent2);
       texto(s, t, { x: 1.35, y, w: 8, h: 0.46, fontSize: 18, color: C.background1, valign: "middle" });

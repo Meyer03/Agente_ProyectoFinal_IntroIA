@@ -10,7 +10,7 @@ Cada sección corresponde a un rubro de la rúbrica.
 - **Objetivo:** que el estudiante entienda qué dice el reglamento sobre su caso y qué puede hacer.
 - **Desempeño (cómo se mide):**
   - Toda afirmación sobre el reglamento lleva una cita que existe y dice lo afirmado.
-  - El veredicto coincide con el del motor de reglas.
+  - El veredicto es el esperado en los casos de prueba congelados (15 de 16).
   - Cuando falta un dato, pregunta en vez de suponer.
   - Cuando el caso no está previsto, lo dice y remite a Dirección Escolar.
 - **Utilidad (qué prefiere entre respuestas aceptables):** exactitud antes que amabilidad; decir «no sé» antes que inventar; pocas preguntas antes que un interrogatorio.
@@ -89,9 +89,9 @@ Decisiones de diseño que vale la pena contar:
 ## 3. Tres problemas y su implementación (30 puntos)
 
 ### Problema 1: «¿Qué dice el reglamento y me aplica a mí?»
-- **Conceptos:** lógica proposicional, cláusulas de Horn, forward chaining; búsqueda semántica con embeddings (machine learning).
-- **Implementación:** RAG que parte el PDF por artículo (211 fragmentos) y recupera los 5 más cercanos; el motor de reglas decide el veredicto.
-- **Ejemplo:** «Voy en cuarto semestre y reprobé 3» da falta del inciso d), condicionamiento y carga máxima de 4 materias. No es baja definitiva.
+- **Conceptos de la lista del curso:** machine learning (embeddings para la búsqueda semántica) y algoritmos (forward chaining sobre cláusulas de Horn).
+- **Implementación:** RAG que parte el PDF por artículo (211 fragmentos) y recupera los 5 fragmentos más cercanos; el motor de reglas decide el veredicto.
+- **Ejemplo:** «Voy en cuarto semestre, reprobé 3, es mi primera falta y me faltan 200 créditos» da falta del inciso d), condicionamiento y carga máxima de 4 materias. No es baja definitiva.
 
 ### Problema 2: «¿Qué tan cerca estoy de la baja o de perder la beca?»
 - **Concepto:** Monte Carlo y valor esperado.
@@ -105,7 +105,8 @@ Decisiones de diseño que vale la pena contar:
   - Objetivo: maximizar `Σ x_i · p_i · c_i` (créditos esperados).
   - Restricciones: carga máxima (Art. 13°, 58°, 59°); máximo 15 bajas y 2 por materia (Art. 55°); plazo de bajas; `P(falta académica) ≤ riesgo máximo`.
 - **Algoritmo:** enumeración de los 2^n planes. Es exponencial, pero con 12 materias son 4 096 casos y garantiza el óptimo global.
-- **Human in the loop (en inferencia):** el estudiante fija el riesgo máximo, confirma sus datos antes de calcular y aprueba el borrador de solicitud antes de que se genere. El agente nunca envía nada.
+- **Human in the loop (en inferencia):** el estudiante fija el riesgo máximo y confirma sus datos antes de calcular (por instrucción del agente), y autoriza que se genere el borrador de solicitud (confirmación en código). El agente nunca envía nada.
+- **Nota:** el optimizador calcula el riesgo exacto con los umbrales del Art. 56°; no pasa por el motor de reglas, a diferencia de la simulación.
 - **Ejemplo:** las mismas materias con 5% de riesgo máximo. Conservar las cinco da 21.6 créditos esperados con 11.3% de riesgo; el óptimo es dar de baja Cálculo: 19.2 créditos y 2.1% de riesgo.
 
 ## 4. Tres personas lo usaron (20 puntos)
@@ -123,7 +124,7 @@ Resultados de las sesiones:
 - **Persona 2:** 17.7% ± 0.8 de falta por reprobar 3 o más materias, 30.1% ± 0.9 por reprobar dos veces la misma, 36.2% ± 0.9 cualquiera de las dos y 0% de baja definitiva.
 - **Persona 3:** con el plazo de bajas cerrado ningún plan cumple el 5%; conservar las cinco da 11.3% de riesgo y 21.6 créditos esperados.
 
-**Evidencia:** capturas del chat y de la sesión de cada persona en `docs/evidencia/` (diapositivas 12 a 14).
+**Evidencia:** capturas del chat y de la sesión de cada persona en `docs/evidencia/` (diapositivas 12 a 14). Las tres personas dieron su consentimiento para que se muestren su nombre y sus capturas.
 
 ### Tres cambios para la siguiente iteración
 
@@ -136,14 +137,14 @@ Resultados de las sesiones:
 ## 5. Tres temas éticos (10 puntos)
 
 1. **Autoridad aparente y errores con consecuencias.** Un estudiante puede tomar una decisión grave por una respuesta equivocada. Mitigación: cita obligatoria, verificación automática de citas, veredictos calculados en código y aviso de que la resolución es de Dirección Escolar.
-2. **Privacidad.** Calificaciones, becas y situación económica son datos sensibles. Mitigación: el agente no pide nombre ni clave única, las trazas no se suben al repositorio y solo se guarda lo necesario para evaluar.
+2. **Privacidad.** Calificaciones, becas y situación económica son datos sensibles, y lo que escribe el estudiante se envía al proveedor del modelo. Mitigación: el agente no pide nombre ni clave única, las trazas no se suben al repositorio, solo se guarda lo necesario para evaluar y las capturas de usuarios se muestran con su consentimiento.
 3. **Sesgo de automatización y falsa precisión.** Un «11% de riesgo» parece exacto, pero depende de probabilidades que el estudiante estimó. Mitigación: se muestran margen y supuestos, el riesgo aceptable lo fija el estudiante y la decisión final es suya.
 
 Tema adicional si hay tiempo: un estudiante angustiado por una posible baja necesita apoyo humano. El agente remite a la Dirección de Asuntos Estudiantiles.
 
 ## 6. Creatividad (10 puntos)
 
-- El reglamento no solo se consulta: se ejecuta. Las mismas reglas lógicas sirven para responder, simular y optimizar.
+- El reglamento no solo se consulta: se ejecuta. Las mismas reglas lógicas sirven para responder y para simular el semestre.
 - La simulación se contrasta contra el valor exacto, lo que muestra en vivo que Monte Carlo aproxima.
-- El agente se audita solo: si cita un artículo que ninguna herramienta devolvió, agrega una advertencia.
+- El agente verifica sus citas: si cita un artículo que ninguna herramienta devolvió, agrega una advertencia.
 - Evaluación con casos adversarios: intentos de que el agente «confirme oficialmente» que no hay baja.
