@@ -96,7 +96,7 @@ Decisiones de diseño que vale la pena contar:
 ### Problema 2: «¿Qué tan cerca estoy de la baja o de perder la beca?»
 - **Concepto:** Monte Carlo y valor esperado.
 - **Implementación:** 10 000 semestres simulados. En cada uno se sortea si aprueba cada materia y se pasa el resultado por el mismo motor de reglas. La probabilidad es la fracción de simulaciones donde aparece la consecuencia, con margen de error de 95%.
-- **Ejemplo:** primer semestre con probabilidades 0.5, 0.6, 0.7, 0.9 y 0.8 da 11.1% ± 0.6 de baja definitiva. El valor exacto es 11.33%: la simulación lo aproxima, no lo iguala.
+- **Ejemplo:** primer semestre con probabilidades de aprobar 0.4 (Cálculo), 0.7, 0.7, 0.9 y 0.9 da 11.2% ± 0.6 de baja definitiva. El valor exacto es 11.33%: la simulación lo aproxima, no lo iguala.
 
 ### Problema 3: «¿Qué materias conservo y cuáles doy de baja?»
 - **Conceptos:** optimización, complejidad de algoritmos, human in the loop.
@@ -106,7 +106,7 @@ Decisiones de diseño que vale la pena contar:
   - Restricciones: carga máxima (Art. 13°, 58°, 59°); máximo 15 bajas y 2 por materia (Art. 55°); plazo de bajas; `P(falta académica) ≤ riesgo máximo`.
 - **Algoritmo:** enumeración de los 2^n planes. Es exponencial, pero con 12 materias son 4 096 casos y garantiza el óptimo global.
 - **Human in the loop (en inferencia):** el estudiante fija el riesgo máximo, confirma sus datos antes de calcular y aprueba el borrador de solicitud antes de que se genere. El agente nunca envía nada.
-- **Ejemplo:** con 5% de riesgo máximo, el óptimo es dar de baja Cálculo: 19.2 créditos esperados y 2.1% de riesgo.
+- **Ejemplo:** las mismas materias con 5% de riesgo máximo. Conservar las cinco da 21.6 créditos esperados con 11.3% de riesgo; el óptimo es dar de baja Cálculo: 19.2 créditos y 2.1% de riesgo.
 
 ## 4. Tres personas lo usaron (20 puntos)
 
