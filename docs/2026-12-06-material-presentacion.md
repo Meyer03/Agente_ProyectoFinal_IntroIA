@@ -110,19 +110,28 @@ Decisiones de diseño que vale la pena contar:
 
 ## 4. Tres personas lo usaron (20 puntos)
 
-Pendiente: hay que hacer las sesiones. Guía:
+Las tres sesiones fueron el 6 de diciembre de 2026. Cada persona mandó su pregunta por WhatsApp; Meyer la escribió en el agente (`adk web`) y le reenvió la respuesta. El detalle está en `docs/2026-12-06-retroalimentacion-usuarios.md`.
 
-1. Correr `adk web` y abrir `http://localhost:8000`.
-2. Pedir a cada persona que resuelva tres tareas, una por problema:
-   - una duda real suya del reglamento;
-   - «simula mi riesgo este semestre» con sus materias;
-   - «¿qué materia me conviene dar de baja?».
-3. Al final, que escriba «quiero dar mi opinión». El agente pide calificación del 1 al 5, comentario y qué cambiaría, y lo guarda en `trazas/retroalimentacion.jsonl`.
-4. Tomar una captura de pantalla de cada sesión.
+| Persona | Qué probó | Calificación | Comentario | Qué cambiaría |
+|---|---|---|---|---|
+| 1 | Problema 1: «¿Cuántas bajas se pueden dar?» | 4 de 5 | «me parece que el agente es muy útil ya que cita al reglamento y es claro.» | «únicamente su manera de decir las cosas, un poco largo.» |
+| 2 | Problema 2: simulación de riesgo con 7 materias | 5 de 5 | «me parece que el agente me sirve porque me da una idea de que va a pasar y que tengo que hacer» | «ser más directo» |
+| 3 | Problema 3: qué materias conservar con 5% de riesgo máximo | 4.5 de 5 | No dejó comentario aparte | «que sea más corta la respuesta.» |
 
-Evidencia para la diapositiva: capturas, las tres filas de `retroalimentacion.jsonl` y las trazas de `trazas/`.
+Resultados de las sesiones:
+- **Persona 1:** hasta 15 bajas en la carrera y 2 por materia, con cita al Art. 55°, p. 22.
+- **Persona 2:** 17.7% ± 0.8 de falta por reprobar 3 o más materias, 30.1% ± 0.9 por reprobar dos veces la misma, 36.2% ± 0.9 cualquiera de las dos y 0% de baja definitiva.
+- **Persona 3:** con el plazo de bajas cerrado ningún plan cumple el 5%; conservar las cinco da 11.3% de riesgo y 21.6 créditos esperados.
 
-Los 3 puntos que cambiarían en la siguiente iteración salen de lo que digan. No se inventan.
+**Evidencia:** capturas del chat y de la sesión de cada persona en `docs/evidencia/` (diapositivas 12 a 14).
+
+### Tres cambios para la siguiente iteración
+
+1. **Respuestas más cortas y directas.** Primero la respuesta en una o dos líneas con su cita; el detalle solo si el estudiante lo pide. Lo pidieron las tres personas.
+2. **Responder solo lo preguntado.** En las sesiones 2 y 3 el agente agregó beca y préstamo sin que se le preguntara. Sale de leer las sesiones, como forma concreta de «ser más directo»; no es una petición literal.
+3. **Acceso directo.** Las tres personas lo usaron a través de Meyer por WhatsApp, porque el agente solo corre en su laptop. Es una observación sobre cómo ocurrieron las sesiones, no una petición de los usuarios.
+
+**Límite que conviene decir en la presentación:** ninguna persona escribió directamente en el agente, y cada una probó un solo problema.
 
 ## 5. Tres temas éticos (10 puntos)
 
