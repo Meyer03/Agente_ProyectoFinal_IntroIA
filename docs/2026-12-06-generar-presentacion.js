@@ -3,6 +3,7 @@
 //   node build.js <carpeta> --sueltas      una .pptx por diapositiva (para revisar miniaturas)
 const pptxgen = require("pptxgenjs");
 const path = require("path");
+const EVIDENCIA = process.env.EVIDENCIA || path.join(__dirname, "evidencia");
 const { applyTheme } = require("/Users/macnx/.claude/skills/pptx/scripts/apply_theme.js");
 
 const THEME = {
@@ -264,7 +265,7 @@ const DIAPOSITIVAS = [
     const personas = [
       { cal: "4 de 5", cita: "«Es muy útil ya que cita al reglamento y es claro.»" },
       null,
-      null,
+      { cal: "4.5 de 5", cita: "«Que sea más corta la respuesta.»" },
     ];
     personas.forEach((p, i) => {
       const x = 0.5 + i * 3.07, n = i + 1;
@@ -279,13 +280,38 @@ const DIAPOSITIVAS = [
       }
     });
     texto(s, "Tres cambios para la siguiente iteración", { x: 0.5, y: 3.3, w: 9, h: 0.35, fontSize: 18, bold: true, color: C.accent1 });
-    const cambios = ["Respuestas más cortas: primero la respuesta con su cita; el detalle, solo si se pide", null, null];
+    const cambios = ["Respuestas más cortas: lo pidieron las dos personas. Primero la respuesta con su cita", "Acceso directo: ambas lo usaron por WhatsApp porque solo corre en una laptop", null];
     cambios.forEach((c, i) => {
       const y = 3.75 + i * 0.44;
       texto(s, [{ text: (i + 1) + ".  ", options: { bold: true, color: C.accent1 } }, c ? { text: c, options: { color: C.text1 } } : { text: "[PENDIENTE: cambio que salga de la retroalimentación real]", options: { color: C.accent5 } }], { x: 0.5, y, w: 9, h: 0.36, fontSize: 14, valign: "middle" });
     });
     s.addNotes("Llenar con trazas/retroalimentacion.jsonl y capturas de pantalla de cada sesión. No inventar.");
   },
+  // evidencia por persona
+  ...[
+    { n: 1, cal: "4 de 5", probo: "Consulta del reglamento (problema 1)", cambio: "«Su manera de decir las cosas, un poco largo.»", retro: [1772, 873], sesion: [1656, 1400], wR: 5.0, wS: 3.8, derecha: false },
+    { n: 3, cal: "4.5 de 5", probo: "Plan de materias (problema 3)", cambio: "«Que sea más corta la respuesta.»", retro: [1760, 874], sesion: [2000, 794] },
+  ].map((e) => ({ pres, C }, sec) => {
+    const s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: sec });
+    s.addText("Evidencia: persona " + e.n, { placeholder: "title" });
+    const base = path.join(EVIDENCIA, "2026-12-06-persona" + e.n);
+    const wR = e.wR || 5.6, wS = e.wS || 3.2, xS = 9.5 - wS;
+    const hR = wR * e.retro[1] / e.retro[0], hS = wS * e.sesion[1] / e.sesion[0];
+    s.addImage({ path: base + "-retro.png", x: 0.5, y: 1.3, w: wR, h: hR, altText: "Chat de WhatsApp con la retroalimentación de la persona " + e.n, objectName: "captura retro" });
+    s.addImage({ path: base + "-sesion.png", x: xS, y: 1.3, w: wS, h: hS, altText: "Sesión del agente en adk web para la persona " + e.n, objectName: "captura sesion" });
+    texto(s, "Sesión en adk web", { x: xS, y: 1.3 + hS + 0.08, w: wS, h: 0.3, fontSize: 12, color: C.accent4 });
+    // si la captura del chat es alta, el resumen va en la columna derecha, bajo la sesión
+    const derecha = e.derecha !== undefined ? e.derecha : hR > 2.4;
+    const cx = derecha ? xS : 0.5, cw = derecha ? wS : wR;
+    const y = derecha ? 1.3 + hS + 0.5 : 1.3 + hR + 0.2, h = Math.min(derecha ? 1.9 : 1.5, 5.0 - y);
+    tarjeta(s, C, cx, y, cw, h, "resumen persona " + e.n);
+    texto(s, [
+      { text: e.cal, options: { bold: true, fontSize: h < 1.2 ? 16 : 20, color: C.accent1, breakLine: true } },
+      { text: "Probó: ", options: { bold: true } }, { text: e.probo, options: { breakLine: true } },
+      { text: "Cambiaría: ", options: { bold: true } }, { text: e.cambio },
+    ], { x: cx + 0.2, y, w: cw - 0.4, h, fontSize: h < 1.2 ? 12 : 14, color: C.text1, valign: "middle" });
+    s.addNotes("La persona mandó su pregunta por WhatsApp; Meyer la escribió en el agente y le reenvió la respuesta. Las capturas omiten las conversaciones ajenas al proyecto.");
+  }),
   // 12 ética
   ({ pres, C }, sec) => {
     const s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: sec });
@@ -317,7 +343,7 @@ const DIAPOSITIVAS = [
     s.addNotes("Cierre y creatividad. También: evaluación con casos adversarios que intentan que el agente «confirme oficialmente» que no hay baja.");
   },
 ];
-const SECCIONES = ["Agente", "Agente", "Agente", "Agente", "Agente", "Agente", "Problemas", "Problemas", "Problemas", "Resultados", "Resultados", "Resultados", "Resultados"];
+const SECCIONES = ["Agente", "Agente", "Agente", "Agente", "Agente", "Agente", "Problemas", "Problemas", "Problemas", "Resultados", "Resultados", "Resultados", "Resultados", "Resultados", "Resultados"];
 
 async function completo(salida) {
   const ctx = nuevo();
