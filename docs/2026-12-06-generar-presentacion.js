@@ -129,7 +129,7 @@ const DIAPOSITIVAS = [
     const cab = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.accent1 } } });
     const tabla = [[cab("Dimensión"), cab("Clasificación"), cab("Supuesto")]].concat(
       filas.map((f, i) => f.map((t, j) => ({ text: t, options: { bold: j === 1, color: C.text1, fill: { color: i % 2 ? C.background2 : C.background1 } } }))));
-    s.addTable(tabla, { x: 0.5, y: 1.3, w: 9, colW: [2.1, 1.9, 5.0], rowH: 0.38, fontSize: 14, valign: "middle", border: { type: "none" }, margin: [0, 8, 0, 8], objectName: "tabla entorno" });
+    s.addTable(tabla, { x: 0.5, y: 1.3, w: 9, colW: [2.1, 1.9, 5.0], rowH: 0.38, fontSize: 14, valign: "middle", border: { type: "none" }, margin: [0, 0.1, 0, 0.1], objectName: "tabla entorno" });
     tarjeta(s, C, 0.5, 4.5, 9, 0.6, "tipo de agente");
     texto(s, [{ text: "Tipo de agente: ", options: { bold: true } }, { text: "basado en conocimiento y en utilidad. Mantiene reglas, infiere con ellas y compara planes." }], { x: 0.7, y: 4.5, w: 8.6, h: 0.6, fontSize: 14, color: C.text1, valign: "middle" });
     s.addNotes("Conocido no significa observable: las reglas están escritas, pero el agente no ve el historial del estudiante.");
